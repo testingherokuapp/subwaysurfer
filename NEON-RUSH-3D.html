@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NEON RUSH — 3D Runner</title>
+<style>
+:root{--cyan:#55f5ff;--pink:#ff3f9f;--gold:#ffd36a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050812;color:#fff;font-family:Inter,system-ui,Arial}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;padding:20px}
+.brand{font-weight:1000;letter-spacing:.18em;font-size:clamp(18px,3vw,28px);text-shadow:0 0 18px #25dfff}
+.stats{position:absolute;top:20px;right:20px;display:flex;gap:10px}
+.pill{background:#071522cc;border:1px solid #55f5ff55;border-radius:12px;padding:9px 14px;font-weight:800;box-shadow:0 0 18px #00c8ff22}
+#hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);color:#c5e8ef;background:#071522bb;border:1px solid #55f5ff55;border-radius:30px;padding:10px 18px;font-size:13px;white-space:nowrap}
+#overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#03071188,#030711d9);z-index:5}
+.panel{text-align:center;width:min(90vw,500px);padding:34px 28px;border:1px solid #55f5ff66;border-radius:24px;background:linear-gradient(145deg,#0b1c2bea,#090d1bea);box-shadow:0 0 60px #00d9ff25}
+h1{font-size:clamp(36px,8vw,64px);line-height:.95;margin:0 0 12px;font-weight:1000;letter-spacing:.06em;text-shadow:0 0 28px #00d9ff77}
+h1 span{color:var(--cyan)}p{color:#b5cbd5;line-height:1.55}
+button{pointer-events:auto;border:0;border-radius:12px;padding:14px 24px;font-weight:900;letter-spacing:.08em;color:#06101a;background:linear-gradient(90deg,var(--cyan),#a5fff4);cursor:pointer;box-shadow:0 8px 30px #00d9ff44}
+#sound{position:absolute;left:20px;bottom:20px;pointer-events:auto;background:#071522cc;color:#fff;border:1px solid #55f5ff55;padding:9px 12px}
+#mobile{position:fixed;bottom:18px;right:16px;display:none;gap:8px;z-index:4}
+#mobile button{padding:12px 16px;min-width:52px;background:#071522dd;color:#fff;border:1px solid #55f5ff66}
+@media(max-width:700px){#mobile{display:flex}#hint{bottom:82px;font-size:11px}.stats{top:65px;right:12px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="hud"><div class="brand">NEON <span style="color:#55f5ff">RUSH</span></div><div class="stats"><div class="pill">SCORE <b id="score">0</b></div><div class="pill">◆ <b id="coins">0</b></div></div><div id="hint">← → CHANGE LANE &nbsp; • &nbsp; ↑ JUMP &nbsp; • &nbsp; ↓ SLIDE</div><button id="sound">♫ SOUND ON</button></div>
+<div id="overlay"><div class="panel"><h1>NEON<br><span>RUSH</span></h1><p>Race through the neon city. Dodge barriers, switch lanes and collect energy.</p><button id="start">START RUN</button><p style="font-size:11px;opacity:.65;margin-bottom:0">A / D or ← / → · W / ↑ jump · S / ↓ slide</p></div></div>
+<div id="mobile"><button data-act="left">◀</button><button data-act="jump">▲</button><button data-act="slide">▼</button><button data-act="right">▶</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050812);scene.fog=new THREE.Fog(0x050812,22,92);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,160);camera.position.set(0,4.8,9.5);camera.lookAt(0,1,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9edfff,0x101426,2.0));
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(-4,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const cyan=new THREE.PointLight(0x00dfff,18,24);cyan.position.set(-5,4,-8);scene.add(cyan);const mag=new THREE.PointLight(0xff268d,15,22);mag.position.set(5,3,-14);scene.add(mag);
+const mat=(c,em=0)=>new THREE.MeshStandardMaterial({color:c,roughness:.48,metalness:.35,emissive:c,emissiveIntensity:em});
+const road=new THREE.Mesh(new THREE.PlaneGeometry(10,150),new THREE.MeshStandardMaterial({color:0x101725,roughness:.85,metalness:.15}));road.rotation.x=-Math.PI/2;road.position.z=-48;road.receiveShadow=true;scene.add(road);
+for(let x of [-1.65,1.65]){let line=new THREE.Mesh(new THREE.BoxGeometry(.035,.025,150),new THREE.MeshBasicMaterial({color:0x22dff8}));line.position.set(x,.025,-48);scene.add(line)}
+for(let i=0;i<46;i++){let z=-i*3.3;for(let side of [-1,1]){let h=4+Math.random()*13,w=2+Math.random()*3;let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,2.8),new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.58+Math.random()*.12,.35,.12+Math.random()*.1),roughness:.8}));b.position.set(side*(7+w/2),h/2-0.2,z);scene.add(b);for(let y=1.2;y<h-1;y+=1.5){let win=new THREE.Mesh(new THREE.PlaneGeometry(.38,.55),new THREE.MeshBasicMaterial({color:Math.random()>.45?0x16bcd2:0x8b2b75,transparent:true,opacity:.7}));win.position.set(b.position.x-side*(w/2+.012),y,z+1.42);win.rotation.y=side*Math.PI/2;scene.add(win)}}}
+const lanes=[-3.1,0,3.1];let lane=1,player=new THREE.Group();scene.add(player);player.position.set(0,0,1.2);
+let mixer=null,runnerModel=null,modelReady=false;
+const modelURL='https://raw.githubusercontent.com/krishnasaigaruda/StormFallIO/main/assets/models/chars/gKLBoRsyKe.glb';
+new GLTFLoader().load(modelURL,g=>{runnerModel=g.scene;const box=new THREE.Box3().setFromObject(runnerModel),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());runnerModel.position.sub(center);runnerModel.scale.setScalar(2.05/Math.max(size.y,.01));runnerModel.position.y=1.02;runnerModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});player.add(runnerModel);if(g.animations?.length){mixer=new THREE.AnimationMixer(runnerModel);const clip=g.animations.find(a=>/run|walk/i.test(a.name))||g.animations[0];mixer.clipAction(clip).play()}modelReady=true;},undefined,e=>console.warn('Runner model unavailable; using fallback character.',e));
+function fallback(){let body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.82,5,10),mat(0x172b42));body.position.y=1.05;player.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),mat(0xd69b79));head.position.y=1.82;player.add(head);let stripe=new THREE.Mesh(new THREE.BoxGeometry(.78,.08,.42),mat(0x20e8fa,1.2));stripe.position.set(0,1.2,0);player.add(stripe)}fallback();
+const obstacles=[],collectibles=[];const obstacleMat=mat(0xff347f,.8),coinMat=new THREE.MeshStandardMaterial({color:0xffd36a,metalness:.8,roughness:.2,emissive:0xff9a24,emissiveIntensity:.7});
+function spawnObstacle(){let l=Math.floor(Math.random()*3),o=new THREE.Group();let m=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.1,.8),obstacleMat);m.position.y=.58;m.castShadow=true;o.add(m);let glow=new THREE.Mesh(new THREE.BoxGeometry(1.52,.08,.86),new THREE.MeshBasicMaterial({color:0xff78b2}));glow.position.y=1.12;o.add(glow);o.position.set(lanes[l],0,-75);scene.add(o);obstacles.push({mesh:o,lane:l,hit:false})}
+function spawnCoin(){let l=Math.floor(Math.random()*3),c=new THREE.Mesh(new THREE.TorusGeometry(.34,.1,8,20),coinMat);c.position.set(lanes[l],1.25,-75);c.rotation.y=Math.PI/2;scene.add(c);collectibles.push({mesh:c,lane:l})}
+let score=0,coins=0,speed=19,active=false,over=false,jumpY=0,jumpV=0,sliding=0,spawnT=0,coinT=0,last=0,soundOn=true,audio=null;
+function tone(f=600,d=.08,type='sine',vol=.045){if(!soundOn)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),gain=audio.createGain();o.type=type;o.frequency.value=f;gain.gain.setValueAtTime(vol,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(gain);gain.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}}
+function act(a){if(!active)return;if(a==='left')lane=Math.max(0,lane-1);if(a==='right')lane=Math.min(2,lane+1);if(a==='jump'&&jumpY<.05){jumpV=8.5;tone(420,.12,'triangle')}if(a==='slide'){sliding=.65;tone(220,.1,'sawtooth')}}
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();if(e.repeat)return;if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')act('left');if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')act('right');if(e.key==='ArrowUp'||e.key.toLowerCase()==='w'||e.key===' ')act('jump');if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')act('slide')});
+document.querySelectorAll('#mobile button').forEach(b=>b.addEventListener('pointerdown',()=>act(b.dataset.act)));
+let touchX=0,touchY=0;addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>30)act(dx<0?'left':'right');else if(Math.abs(dy)>25)act(dy<0?'jump':'slide')},{passive:true});
+function endRun(){active=false;over=true;document.querySelector('#overlay').style.display='grid';document.querySelector('.panel').innerHTML='<h1>RUN<br><span>OVER</span></h1><p>Score: '+Math.floor(score)+' &nbsp; · &nbsp; Energy: '+coins+'</p><button id="start">RUN AGAIN</button>';document.querySelector('#start').onclick=start;tone(130,.35,'sawtooth')}
+function start(){score=0;coins=0;speed=19;lane=1;jumpY=0;jumpV=0;sliding=0;spawnT=.6;coinT=1;for(let x of obstacles)scene.remove(x.mesh);for(let x of collectibles)scene.remove(x.mesh);obstacles.length=0;collectibles.length=0;document.querySelector('#score').textContent='0';document.querySelector('#coins').textContent='0';document.querySelector('#overlay').style.display='none';active=true;over=false;tone(660,.12);tone(880,.15,'triangle')}
+document.querySelector('#start').onclick=start;document.querySelector('#sound').onclick=()=>{soundOn=!soundOn;document.querySelector('#sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)tone(700,.08)};
+function update(dt){if(!active)return;score+=dt*10;speed=Math.min(29,19+score/180);document.querySelector('#score').textContent=Math.floor(score);player.position.x=THREE.MathUtils.damp(player.position.x,lanes[lane],12,dt);jumpV-=22*dt;jumpY=Math.max(0,jumpY+jumpV*dt);if(jumpY===0)jumpV=0;sliding=Math.max(0,sliding-dt);player.position.y=jumpY;player.scale.y=sliding>0?.68:1;if(mixer)mixer.update(dt);
+spawnT-=dt;if(spawnT<=0){spawnObstacle();spawnT=Math.max(.62,1.25-score/500)+Math.random()*.4}coinT-=dt;if(coinT<=0){spawnCoin();coinT=.55+Math.random()*.45}
+for(let i=obstacles.length-1;i>=0;i--){let o=obstacles[i];o.mesh.position.z+=speed*dt;if(Math.abs(o.mesh.position.z-player.position.z)<.95&&o.lane===lane&&!o.hit){if(jumpY<.7&&sliding<=0){endRun();return}o.hit=true}if(o.mesh.position.z>9){scene.remove(o.mesh);obstacles.splice(i,1)}}
+for(let i=collectibles.length-1;i>=0;i--){let c=collectibles[i];c.mesh.position.z+=speed*dt;c.mesh.rotation.z+=dt*3;if(Math.abs(c.mesh.position.z-player.position.z)<1&&c.lane===lane){coins++;document.querySelector('#coins').textContent=coins;tone(920,.07,'sine',.035);scene.remove(c.mesh);collectibles.splice(i,1);continue}if(c.mesh.position.z>9){scene.remove(c.mesh);collectibles.splice(i,1)}}
+}
+function loop(t){requestAnimationFrame(loop);let dt=Math.min((t-last)/1000||0,.04);last=t;update(dt);camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.12,3,dt);camera.lookAt(player.position.x*.08,1.1,-5);renderer.render(scene,camera)}requestAnimationFrame(loop);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>

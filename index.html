@@ -1,86 +1,71 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Subway Surfers</title>
-    <script type="text/javascript">
-        document.domain = '4399.com'
-    </script>
-    <script type="text/javascript" src="4399.js"></script>
-    <script>
-        window.config = {
-            loader: 'unity',
-            debug: false,
-            maxRatio: 16 / 9,
-            minRatio: 9 / 16,
-
-            title: 'Subway Surfers',
-            numScreenshots: 4,
-
-            unityVersion: '2019.4.18f1',
-            unityWebglBuildUrl: 'Build\/SanFrancisco.json',
-
-            fileSize: 35,
-            cachedDecompressedFileSizes: {
-                'SanFrancisco.asm.code.unityweb': 9077143,
-                'SanFrancisco.asm.framework.unityweb': 86369,
-                'SanFrancisco.asm.memory.unityweb': 951447,
-                'SanFrancisco.data.unityweb': 18323917,
-                'SanFrancisco.wasm.code.unityweb': 7279617,
-                'SanFrancisco.wasm.framework.unityweb': 90693,
-            },
-        };
-    </script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#050813">
+<title>NEON RUSH — Cyber City Runner</title>
+<style>
+:root{--cyan:#55f2ff;--pink:#ff4eaa;--gold:#ffd36b;--glass:rgba(6,15,29,.78)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050813;color:#f4fbff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}#ui{position:fixed;inset:0;pointer-events:none;padding:clamp(12px,2.4vw,26px);z-index:2}.brand{font-weight:1000;letter-spacing:.18em;font-size:clamp(17px,2.5vw,25px);text-shadow:0 0 18px #20dfff}.brand b{color:var(--cyan)}.topright{position:absolute;right:clamp(12px,2.4vw,26px);top:clamp(12px,2.4vw,26px);display:flex;gap:8px}.chip{min-width:88px;padding:9px 13px;border:1px solid #59eaff55;border-radius:12px;background:var(--glass);backdrop-filter:blur(10px);box-shadow:0 5px 25px #00b9df16;font-size:11px;color:#9eb9c9;letter-spacing:.12em}.chip strong{display:block;color:white;font-size:19px;letter-spacing:0;margin-top:2px}.bottomleft{position:absolute;bottom:18px;left:20px;display:flex;gap:8px;pointer-events:auto}.uiBtn{border:1px solid #5beeff66;background:#071525d9;color:#e9fbff;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer;pointer-events:auto}.uiBtn:active,.control:active{transform:scale(.96)}#mission{position:absolute;left:50%;top:22px;transform:translateX(-50%);padding:8px 14px;border-radius:20px;background:#061525b8;border:1px solid #5beeff33;color:#b6d9e3;font-size:11px;letter-spacing:.08em;white-space:nowrap}#power{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-size:11px;color:var(--gold);letter-spacing:.16em;text-shadow:0 0 12px #ffc44c}#toast{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);font-size:clamp(18px,3vw,28px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 20px #00dfff;opacity:0;transition:opacity .2s}#controls{position:fixed;bottom:18px;right:18px;display:none;gap:7px;z-index:3;pointer-events:auto}.control{width:54px;height:54px;border-radius:15px;border:1px solid #5beeff77;background:#061626d9;color:white;font-size:19px;font-weight:900;backdrop-filter:blur(8px)}#overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:radial-gradient(ellipse at 50% 38%,#102d42aa,#030711eF 72%);padding:20px}.panel{width:min(92vw,510px);padding:clamp(24px,5vw,42px);text-align:center;border-radius:25px;border:1px solid #62edff66;background:linear-gradient(145deg,#0c2034ee,#080e1cee);box-shadow:0 0 80px #00d9ff22,0 22px 80px #0009}.eyebrow{font-size:10px;letter-spacing:.35em;color:var(--pink);font-weight:900}.title{font-size:clamp(42px,9vw,72px);line-height:.88;letter-spacing:.04em;font-weight:1000;margin:13px 0;text-shadow:0 0 25px #00d9ff5c}.title span{color:var(--cyan)}.subtitle{color:#a9c4d1;line-height:1.55;font-size:14px;max-width:370px;margin:15px auto 22px}.primary{border:0;border-radius:12px;padding:15px 28px;background:linear-gradient(90deg,#56f5ff,#9affdf);color:#06121b;font-weight:1000;letter-spacing:.13em;cursor:pointer;box-shadow:0 8px 28px #00d9ff44;pointer-events:auto}.row{display:flex;justify-content:center;gap:18px;margin-top:22px;color:#9db9c7;font-size:11px;flex-wrap:wrap}.row b{color:white}.small{font-size:10px;color:#7893a4;margin-top:18px;line-height:1.5}#pausePanel{display:none}#soundBtn{pointer-events:auto}#flash{position:fixed;inset:0;background:#ff315533;opacity:0;pointer-events:none;z-index:4} @media(max-width:720px){#controls{display:flex}.bottomleft{bottom:86px;left:12px}.chip{min-width:70px;padding:7px 9px}.chip strong{font-size:16px}#mission{top:62px;font-size:9px}.topright{top:12px;right:12px}#power{top:94px}#hint{display:none}}
+</style>
+<!-- YouTube Playables SDK must load before game code. It is a no-op outside YouTube. -->
+<script src="https://www.youtube.com/game_api/v1"></script>
 </head>
-
 <body>
-    <script src="./master-loader.js"></script>
-	
-	    <script type="text/javascript">
-   window.SDK_OPTIONS = {
-      gameId: "4i34j6xes2vdim7k55nky9w8s7wp1m75",
-      onEvent: function (awdwqdwqdwqdwqdwqdwd) {
-         switch (a.name) {
-            cffaqse "SDqK_GdAME_PAUSE":
-               // pause game logic / mute audio
-               break;
-            caqse "SbgrDK_GAeeME_START":
-               // advertisement done, resume game logic and unmute audio
-               break;e_READY":
-               // wheeeen sdk is ready
-               break;
-         }
-      }
-   };
-(function (a, b, c) {
-   var d = a.getElementsByTagName(b)[0];
-   a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
-})(document, "script", "gamemonetize-sdk"); 
+<div id="ui"><div class="brand">NEON <b>RUSH</b></div><div class="topright"><div class="chip">DISTANCE<strong id="distance">0 m</strong></div><div class="chip">ENERGY<strong id="coins">0</strong></div><div class="chip">BEST<strong id="best">0</strong></div></div><div id="mission">CITY CONTRACT · COLLECT 25 ENERGY</div><div id="power"></div><div id="toast"></div><div class="bottomleft"><button class="uiBtn" id="pauseBtn">Ⅱ PAUSE</button><button class="uiBtn" id="soundBtn">♫ SOUND ON</button></div></div>
+<div id="controls"><button class="control" data-action="left">◀</button><button class="control" data-action="jump">▲</button><button class="control" data-action="slide">▼</button><button class="control" data-action="right">▶</button></div><div id="flash"></div>
+<div id="overlay"><div class="panel" id="menuPanel"><div class="eyebrow">THE CITY NEVER SLEEPS</div><div class="title">NEON<br><span>RUSH</span></div><div class="subtitle">A high-speed run through a city powered by neon. Switch lanes, vault barriers, slide under gates and collect energy cores.</div><button class="primary" id="startBtn">START RUN</button><div class="row"><span>← → <b>LANE</b></span><span>↑ <b>JUMP</b></span><span>↓ <b>SLIDE</b></span></div><div class="small">Keyboard · Mouse · Touch · Sound begins after your first input</div></div><div class="panel" id="pausePanel"><div class="eyebrow">TAKE A BREATHER</div><div class="title">RUN<br><span>PAUSED</span></div><div class="subtitle">Your run is saved in place. Jump back in when ready.</div><button class="primary" id="resumeBtn">RESUME</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=s=>document.querySelector(s);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050813);scene.fog=new THREE.FogExp2(0x050813,.014);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,5.0,10.7);camera.lookAt(0,1,-5);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.insertBefore(renderer.domElement,document.body.firstChild);
+scene.add(new THREE.HemisphereLight(0x9adfff,0x101020,1.65));const sun=new THREE.DirectionalLight(0xd9f7ff,2.2);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-16;sun.shadow.camera.right=16;sun.shadow.camera.top=18;sun.shadow.camera.bottom=-18;scene.add(sun);const cyanLight=new THREE.PointLight(0x00dfff,26,38);cyanLight.position.set(-5,5,-12);scene.add(cyanLight);const pinkLight=new THREE.PointLight(0xff278e,20,35);pinkLight.position.set(6,4,-25);scene.add(pinkLight);
+const M=(c,metal=.25,rough=.5,em=0)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:rough,emissive:c,emissiveIntensity:em});
+const roadMat=M(0x111a29,.55,.7),edgeMat=new THREE.MeshBasicMaterial({color:0x24dff6}),pinkMat=new THREE.MeshBasicMaterial({color:0xff3b9d}),goldMat=new THREE.MeshStandardMaterial({color:0xffd36b,metalness:.8,roughness:.2,emissive:0xff9d24,emissiveIntensity:.65});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(11,190),roadMat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.08,-73);floor.receiveShadow=true;scene.add(floor);
+for(const x of [-4.8,4.8]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.2,190),M(0x0c526a,.7,.35,.8));rail.position.set(x,.1,-73);scene.add(rail)}for(const x of [-1.62,1.62]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.035,.025,190),edgeMat);stripe.position.set(x,.015,-73);scene.add(stripe)}
+// Distant skyline and modular architecture scroll with the track.
+const city=[];for(let i=0;i<34;i++){for(const side of [-1,1]){const w=2.2+Math.random()*2.6,h=5+Math.random()*17,d=3+Math.random()*4;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.58+Math.random()*.11,.38,.105+Math.random()*.07),metalness:.35,roughness:.78}));b.position.set(side*(7.6+w/2),h/2-0.1,-i*5.7-5);b.receiveShadow=true;scene.add(b);city.push(b);const cols=Math.max(1,Math.floor(w/.65));for(let yy=1.3;yy<h-1;yy+=1.65)for(let col=0;col<cols;col++){if(Math.random()<.36)continue;const win=new THREE.Mesh(new THREE.PlaneGeometry(.27,.48),new THREE.MeshBasicMaterial({color:Math.random()>.5?0x21cde0:0xff4b9c,transparent:true,opacity:.6}));win.position.set(b.position.x-side*(w/2+.012)+(col-(cols-1)/2)*.58,yy,b.position.z+d/2+.012);win.rotation.y=side*Math.PI/2;scene.add(win);city.push(win)}}}
+// Overhead illuminated arches, signs and suspended lamps.
+const arches=[];for(let i=0;i<9;i++){let g=new THREE.Group();const beam=new THREE.Mesh(new THREE.BoxGeometry(10,.12,.14),M(0x14758c,.5,.3,1.2));beam.position.y=6.4;g.add(beam);for(let x of [-4.8,4.8]){const post=new THREE.Mesh(new THREE.BoxGeometry(.12,6.4,.14),M(0x126178,.5,.3,.7));post.position.set(x,3.2,0);g.add(post)}g.position.z=-i*21-9;scene.add(g);arches.push(g)}
+// Original procedural 3D runner; all geometry is local and self-contained.
+const runner=new THREE.Group();scene.add(runner);runner.position.set(0,0,1.5);const bodyMat=M(0x172b43,.5,.42),jacketMat=M(0x132638,.6,.38),skinMat=M(0xc98768,.1,.6),pantsMat=M(0x18202d,.3,.6),shoeMat=M(0x0d1725,.65,.3),glowMat=M(0x24f0ff,.25,.25,2.3),hairMat=M(0x10121b,.25,.5);
+function mesh(parent,geo,mat,pos){const o=new THREE.Mesh(geo,mat);o.position.set(...pos);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+const torso=mesh(runner,new THREE.BoxGeometry(.72,.86,.4),jacketMat,[0,1.23,0]);torso.rotation.x=-.04;mesh(runner,new THREE.BoxGeometry(.76,.12,.43),glowMat,[0,1.47,.015]);mesh(runner,new THREE.BoxGeometry(.5,.11,.43),bodyMat,[0,.84,0]);const head=mesh(runner,new THREE.SphereGeometry(.27,18,14),skinMat,[0,1.92,0]);const hair=mesh(runner,new THREE.SphereGeometry(.29,16,10,0,Math.PI*2,0,Math.PI*.62),hairMat,[0,2.03,-.015]);const hairStreak=mesh(runner,new THREE.BoxGeometry(.09,.2,.12),glowMat,[.14,2.12,.12]);
+const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.43,1.53,0);armR.position.set(.43,1.53,0);runner.add(armL,armR);for(const [g,s] of [[armL,-1],[armR,1]]){mesh(g,new THREE.CapsuleGeometry(.105,.42,4,8),jacketMat,[0,-.27,0]);mesh(g,new THREE.SphereGeometry(.105,10,8),skinMat,[0,-.55,.015]);mesh(g,new THREE.BoxGeometry(.22,.06,.25),glowMat,[0,-.12,0])}
+const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.2,.83,0);legR.position.set(.2,.83,0);runner.add(legL,legR);for(const g of [legL,legR]){mesh(g,new THREE.CapsuleGeometry(.13,.45,4,8),pantsMat,[0,-.27,0]);mesh(g,new THREE.BoxGeometry(.29,.16,.48),shoeMat,[0,-.57,.1]);mesh(g,new THREE.BoxGeometry(.27,.035,.08),glowMat,[0,-.51,.31])}
+// Compact neon utility pack.
+mesh(runner,new THREE.BoxGeometry(.48,.58,.2),bodyMat,[0,1.3,-.28]);mesh(runner,new THREE.BoxGeometry(.34,.08,.04),glowMat,[0,1.42,-.4]);
+const lanes=[-3.15,0,3.15];let lane=1,runState='menu',score=0,energy=0,best=Number(localStorage.getItem('nr_best')||0),speed=19,elapsed=0,spawnTimer=.7,energyTimer=.3,jumpY=0,jumpV=0,slideTimer=0,shield=0,magnet=0,double=0,boost=0,shake=0;
+$('#best').textContent=best;const obstacles=[],pickups=[],powerups=[],particles=[];
+const obstacleMaterials=[M(0xff3d89,.45,.35,.9),M(0xffa34d,.5,.4,.7),M(0x8e64ff,.5,.35,.8)];
+function obstacle(type,l,z){const g=new THREE.Group();let color=obstacleMaterials[type%3];if(type===0){mesh(g,new THREE.BoxGeometry(1.48,1.05,.82),color,[0,.55,0]);mesh(g,new THREE.BoxGeometry(1.55,.08,.88),pinkMat,[0,1.08,0])}else if(type===1){mesh(g,new THREE.BoxGeometry(1.55,.18,.9),color,[0,1.62,0]);for(let x of [-.65,.65])mesh(g,new THREE.CylinderGeometry(.08,.08,1.65,8),color,[x,.82,0])}else{mesh(g,new THREE.BoxGeometry(1.6,1.95,.8),color,[0,.98,0]);mesh(g,new THREE.BoxGeometry(1.68,.1,.88),edgeMat,[0,1.95,0])}g.position.set(lanes[l],0,z);scene.add(g);obstacles.push({g,l,type,passed:false})}
+function coin(l,z,y=1.35){const c=new THREE.Group();const ring=mesh(c,new THREE.TorusGeometry(.27,.085,8,20),goldMat,[0,0,0]);ring.rotation.y=Math.PI/2;const core=mesh(c,new THREE.SphereGeometry(.075,10,8),M(0xffe9a2,.3,.2,1.2),[0,0,0]);c.position.set(lanes[l],y,z);scene.add(c);pickups.push({g:c,l,kind:'coin'})}
+function powerup(l,z,kind){const g=new THREE.Group();const colors={shield:0x38e6ff,magnet:0xff4ba8,double:0xffd36b,boost:0x9b79ff};const m=new THREE.MeshStandardMaterial({color:colors[kind],metalness:.65,roughness:.2,emissive:colors[kind],emissiveIntensity:1.2});mesh(g,new THREE.OctahedronGeometry(.42,1),m,[0,0,0]);const halo=mesh(g,new THREE.TorusGeometry(.58,.035,6,24),new THREE.MeshBasicMaterial({color:colors[kind]}),[0,0,0]);halo.rotation.x=Math.PI/2;g.position.set(lanes[l],1.5,z);scene.add(g);powerups.push({g,l,kind})}
+function burst(pos,color=0x50efff){for(let i=0;i<10;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.045,6,5),new THREE.MeshBasicMaterial({color}));p.position.copy(pos);scene.add(p);particles.push({m:p,v:new THREE.Vector3((Math.random()-.5)*5,Math.random()*4,(Math.random()-.5)*4),life:.5})}}
+// Synth sound design: short music loop plus distinct action cues, all generated locally.
+let audio=null,master=null,musicTimer=null,soundOn=true;function audioInit(){if(audio)return;try{audio=new (window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.22;master.connect(audio.destination)}catch{}}
+function note(freq,dur=.12,wave='triangle',vol=.16,when=0){if(!soundOn)return;audioInit();if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type=wave;o.frequency.setValueAtTime(freq,audio.currentTime+when);g.gain.setValueAtTime(.0001,audio.currentTime+when);g.gain.linearRampToValueAtTime(vol,audio.currentTime+when+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+when+dur);o.connect(g);g.connect(master);o.start(audio.currentTime+when);o.stop(audio.currentTime+when+dur+.02)}
+function sfx(k){if(!soundOn)return;const patterns={coin:[[880,.07,'sine',.16],[1320,.09,'sine',.1,.045]],jump:[[330,.1,'triangle',.14],[520,.12,'triangle',.1,.06]],hit:[[110,.25,'sawtooth',.18]],power:[[440,.1,'sine',.14],[660,.1,'sine',.14,.08],[990,.18,'sine',.1,.16]],slide:[[180,.12,'triangle',.1]],start:[[392,.12,'triangle',.13],[523,.12,'triangle',.13,.1],[784,.2,'triangle',.12,.2]]};(patterns[k]||[]).forEach(a=>note(...a))}
+function musicStart(){audioInit();if(!audio||musicTimer)return;const seq=[110,0,164.8,0,220,0,164.8,0,130.8,0,196,0,261.6,0,196,0];let i=0;musicTimer=setInterval(()=>{if(runState==='playing'&&soundOn){const f=seq[i++%seq.length];if(f)note(f,.22,'sine',.025);if(i%4===0)note(55,.16,'triangle',.035)}},190)}function musicStop(){clearInterval(musicTimer);musicTimer=null}
+function toast(t){$('#toast').textContent=t;$('#toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.opacity=0,900)}
+function setRunState(s){runState=s;$('#overlay').style.display=['menu','over'].includes(s)?'grid':s==='paused'?'grid':'none';$('#menuPanel').style.display=['menu','over'].includes(s)?'block':'none';$('#pausePanel').style.display=s==='paused'?'block':'none';$('#pauseBtn').textContent=s==='paused'?'Ⅱ PAUSED':'Ⅱ PAUSE';}
+function reset(){for(const arr of [obstacles,pickups,powerups]){for(const x of arr)scene.remove(x.g);arr.length=0}for(const p of particles)scene.remove(p.m);particles.length=0;lane=1;runner.position.set(0,0,1.5);score=0;energy=0;speed=19;elapsed=0;spawnTimer=.55;energyTimer=.3;jumpY=0;jumpV=0;slideTimer=0;shield=magnet=double=boost=0;$('#distance').textContent='0 m';$('#coins').textContent='0';$('#power').textContent='';$('#mission').textContent='CITY CONTRACT · COLLECT 25 ENERGY';runner.visible=true}
+function start(){audioInit();if(audio?.state==='suspended')audio.resume();reset();setRunState('playing');sfx('start');musicStart();if(window.ytgame?.game?.gameReady){} }
+function pause(){if(runState==='playing'){setRunState('paused');if(audio)audio.suspend()}else if(runState==='paused'){setRunState('playing');if(audio)audio.resume()}}
+function end(){setRunState('over');musicStop();const sc=Math.floor(score);if(sc>best){best=sc;localStorage.setItem('nr_best',best);$('#best').textContent=best}try{if(window.ytgame?.engagement?.sendScore)window.ytgame.engagement.sendScore({value:sc});if(window.ytgame?.game?.saveData)window.ytgame.game.saveData(JSON.stringify({best,energy}));}catch(e){console.warn('Playables score/save unavailable',e)}$('#menuPanel').innerHTML=`<div class="eyebrow">RUN COMPLETE</div><div class="title">CITY<br><span>ESCAPE</span></div><div class="subtitle">Distance <b>${sc} m</b> · Energy <b>${energy}</b><br>${sc>=best?'New personal best!':'Best run: '+best+' m'}</div><button class="primary" id="againBtn">RUN AGAIN</button><div class="row"><span>BEST <b>${best} m</b></span><span>ENERGY <b>${energy}</b></span></div><div class="small">Every run makes the city faster. Can you beat your record?</div>`;$('#againBtn').onclick=start;$('#flash').style.opacity=.55;setTimeout(()=>$('#flash').style.opacity=0,130)}
+function move(a){if(runState!=='playing')return;audioInit();if(audio?.state==='suspended')audio.resume();if(a==='left')lane=Math.max(0,lane-1);if(a==='right')lane=Math.min(2,lane+1);if(a==='jump'&&jumpY<.04&&slideTimer<=0){jumpV=9.2;sfx('jump')}if(a==='slide'&&jumpY<.25){slideTimer=.72;sfx('slide')}}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' ','a','d','w','s','escape'].includes(k))e.preventDefault();if(e.repeat)return;if(k==='arrowleft'||k==='a')move('left');if(k==='arrowright'||k==='d')move('right');if(k==='arrowup'||k==='w'||k===' ')move('jump');if(k==='arrowdown'||k==='s')move('slide');if(k==='escape')pause()});document.querySelectorAll('[data-action]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();move(b.dataset.action)})});$('#startBtn').onclick=start;$('#resumeBtn').onclick=pause;$('#pauseBtn').onclick=pause;$('#soundBtn').onclick=()=>{soundOn=!soundOn;$('#soundBtn').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn){audioInit();audio?.resume();note(600,.08)}else if(audio)audio.suspend()};
+let tx=0,ty=0;addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>26)move(dx<0?'left':'right');else if(Math.abs(dy)>26)move(dy<0?'jump':'slide')},{passive:true});renderer.domElement.addEventListener('pointerdown',e=>{if(runState!=='playing')return;const r=renderer.domElement.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x<.32)move('left');else if(x>.68)move('right');else if(e.clientY<innerHeight*.52)move('jump');else move('slide')});
+function spawnWave(){const roll=Math.random(),l=Math.floor(Math.random()*3);if(roll<.38){obstacle(0,l,-82)}else if(roll<.68){obstacle(1,l,-82)}else if(roll<.9){obstacle(2,l,-82)}else{obstacle(0,l,-82);obstacle(0,(l+1+Math.floor(Math.random()*2))%3,-82)}if(Math.random()<.78){const coinLane=(l+1)%3;for(let i=0;i<5;i++)coin(coinLane,-92-i*2.0,1.3+Math.sin(i*.7)*.12)}if(Math.random()<.11){const kinds=['shield','magnet','double','boost'];powerup((l+2)%3,-105,kinds[Math.floor(Math.random()*kinds.length)])}}
+function collision(){if(shield>0){shield=0;burst(runner.position.clone().add(new THREE.Vector3(0,1,0)),0x42eaff);toast('SHIELD SAVED YOU');sfx('power');return false}end();return true}
+let last=0;function update(dt){if(runState!=='playing')return;elapsed+=dt;speed=Math.min(34,19+elapsed*.22);score+=speed*dt;$('#distance').textContent=Math.floor(score)+' m';runner.position.x=THREE.MathUtils.damp(runner.position.x,lanes[lane],13,dt);jumpV-=24*dt;jumpY=Math.max(0,jumpY+jumpV*dt);if(jumpY===0)jumpV=0;slideTimer=Math.max(0,slideTimer-dt);shield=Math.max(0,shield-dt);magnet=Math.max(0,magnet-dt);double=Math.max(0,double-dt);boost=Math.max(0,boost-dt);runner.position.y=jumpY;runner.scale.y=slideTimer>0?.62:1;const runT=elapsed*speed*.45;legL.rotation.x=Math.sin(runT)*.85*(jumpY===0?1:.25);legR.rotation.x=-Math.sin(runT)*.85*(jumpY===0?1:.25);armL.rotation.x=-Math.sin(runT)*.65;armR.rotation.x=Math.sin(runT)*.65;runner.rotation.z=THREE.MathUtils.damp(runner.rotation.z,(lanes[lane]-runner.position.x)*-.035,8,dt);if(magnet>0)$('#power').textContent='✦ ENERGY MAGNET '+Math.ceil(magnet)+'s';else if(shield>0)$('#power').textContent='⬡ PHASE SHIELD '+Math.ceil(shield)+'s';else if(double>0)$('#power').textContent='×2 ENERGY '+Math.ceil(double)+'s';else if(boost>0)$('#power').textContent='⚡ OVERDRIVE '+Math.ceil(boost)+'s';else $('#power').textContent='';
+spawnTimer-=dt;if(spawnTimer<=0){spawnWave();spawnTimer=Math.max(.72,1.28-(speed-19)*.025)+Math.random()*.28}energyTimer-=dt;if(energyTimer<=0){const l=Math.floor(Math.random()*3);for(let i=0;i<4;i++)coin(l,-76-i*2.2);energyTimer=1.05+Math.random()*.55}
+for(const a of [obstacles,pickups,powerups])for(let i=a.length-1;i>=0;i--){const o=a[i];o.g.position.z+=speed*dt*(boost>0?1.22:1);if(a===obstacles){if(!o.passed&&Math.abs(o.g.position.z-runner.position.z)<.95&&o.l===lane){o.passed=true;const safe=o.type===0?jumpY>.78||slideTimer>0:o.type===1?jumpY>1.8:o.type===2?jumpY>2.15;if(!safe&&collision())return}if(o.g.position.z>8){scene.remove(o.g);a.splice(i,1)}}else{const near=Math.abs(o.g.position.z-runner.position.z)<1.05;const magnetNear=a===pickups&&magnet>0&&Math.abs(o.g.position.z-runner.position.z)<8&&Math.abs(o.g.position.x-runner.position.x)<4;if((near&&o.l===lane)||magnetNear){if(a===pickups){energy+=double>0?2:1;$('#coins').textContent=energy;burst(o.g.position.clone(),0xffd36b);sfx('coin');if(energy>=25)$('#mission').textContent='CITY CONTRACT COMPLETE · + BONUS'}else{if(o.kind==='shield')shield=9;if(o.kind==='magnet')magnet=10;if(o.kind==='double')double=12;if(o.kind==='boost')boost=6;toast(o.kind.toUpperCase()+' ACTIVATED');sfx('power')}scene.remove(o.g);a.splice(i,1);continue}if(o.g.position.z>8){scene.remove(o.g);a.splice(i,1)}}}
+for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.m.position.addScaledVector(p.v,dt);p.v.y-=8*dt;if(p.life<=0){scene.remove(p.m);particles.splice(i,1)}}for(const a of arches){a.position.z+=speed*dt;if(a.position.z>13)a.position.z-=189}for(const b of city){b.position.z+=speed*dt*.92;if(b.position.z>18)b.position.z-=194}camera.position.x=THREE.MathUtils.damp(camera.position.x,runner.position.x*.12,3,dt);camera.position.y=THREE.MathUtils.damp(camera.position.y,5+(jumpY*.05),4,dt);camera.lookAt(runner.position.x*.08,1.1,-5)}
+function loop(t){requestAnimationFrame(loop);const dt=Math.min((t-last)/1000||0,.035);last=t;update(dt);renderer.render(scene,camera);signalPlayableReady()}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))});
+// Playables lifecycle and host controls. The SDK is intentionally optional in a normal browser.
+let ytReady=false;function signalPlayableReady(){if(ytReady)return;ytReady=true;try{if(window.ytgame?.game?.firstFrameReady)window.ytgame.game.firstFrameReady();if(window.ytgame?.game?.gameReady)window.ytgame.game.gameReady();}catch(e){console.warn('Playables SDK lifecycle unavailable in browser preview',e)}}
+try{if(window.ytgame?.system?.onPause)window.ytgame.system.onPause(()=>{if(runState==='playing')pause()});if(window.ytgame?.system?.onResume)window.ytgame.system.onResume(()=>{if(runState==='paused')pause()});if(window.ytgame?.system?.onAudioEnabledChange)window.ytgame.system.onAudioEnabledChange(enabled=>{soundOn=!!enabled;$('#soundBtn').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(!soundOn&&audio)audio.suspend();else if(soundOn&&audio)audio.resume()});if(window.ytgame?.game?.loadData){Promise.resolve(window.ytgame.game.loadData()).then(raw=>{if(raw){const d=typeof raw==='string'?JSON.parse(raw):raw;if(Number.isFinite(d.best)){best=Math.max(best,d.best);localStorage.setItem('nr_best',best);$('#best').textContent=best}}}).catch(()=>{})}}catch(e){console.warn('Playables optional integrations unavailable',e)}
 </script>
-    </body>
-	
-    <script type="text/javascript">
-        function google_analytics() {
-            if (typeof sdk !== 'undefined' && sdk.showBanner !== 'undefined') {
-                sdk.showBanner();
-            }
-        };
-
-        function google_analytics_ID() {
-            if (typeof sdk !== 'undefined' && sdk.showBanner !== 'undefined') {
-                sdk.showBanner();
-            }
-        };
-        setTimeout(function() {
-            google_analytics();
-        }, 1000);
-        setInterval(function() {
-            google_analytics_ID();
-        }, 65000);
-    </script>
-	
-</body>
-
-</html>
+</body></html>
